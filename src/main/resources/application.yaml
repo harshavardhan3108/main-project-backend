@@ -1,0 +1,93 @@
+spring:
+  threads:
+    virtual:
+      enabled: true
+  application:
+    name: template-backend
+  config:
+    import:
+      - optional:file:.env[.properties]
+      - optional:file:../.env[.properties]
+
+  # Default: PostgreSQL (matches medi247-backend).
+  # Override via .env / environment variables to use H2 or MySQL.
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://${DB_HOST:127.0.0.1}:${DB_PORT:5432}/${DB_NAME:app_db}}
+    username: ${DB_USER:postgres}
+    password: ${DB_PASSWORD:localpass}
+    driver-class-name: ${DB_DRIVER:org.postgresql.Driver}
+    hikari:
+      pool-name: AppHikariPool
+      maximum-pool-size: 10
+      minimum-idle: 5
+      idle-timeout: 300000
+      max-lifetime: 1800000
+      connection-timeout: 20000
+      validation-timeout: 5000
+      connection-test-query: SELECT 1
+
+  h2:
+    console:
+      enabled: ${H2_CONSOLE_ENABLED:false}
+      path: /h2-console
+
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: ${JPA_DDL_AUTO:update}
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+    show-sql: ${JPA_SHOW_SQL:true}
+
+server:
+  port: ${SERVER_PORT:8095}
+  servlet:
+    context-path: /api
+
+jwt:
+  # Override JWT_SECRET in production (must be at least 32 characters for HS256)
+  secret: ${JWT_SECRET:local-only-signing-key-must-be-at-least-32-bytes}
+  expiration-ms: ${JWT_EXPIRATION_MS:2592000000}
+
+springdoc:
+  swagger-ui:
+    enabled: ${SWAGGER_ENABLED:true}
+    path: /swagger-ui.html
+    operations-sorter: method
+    tags-sorter: alpha
+  api-docs:
+    enabled: ${SWAGGER_ENABLED:true}
+    path: /v3/api-docs
+  show-actuator: false
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: when-authorized
+      show-components: when-authorized
+    env:
+      enabled: false
+  health:
+    livenessState:
+      enabled: true
+    readinessState:
+      enabled: true
+
+logging:
+  level:
+    com.app.template: ${LOG_LEVEL:DEBUG}
+
+app:
+  cors:
+    allowed-origins:
+      - http://localhost:5172
+      - http://127.0.0.1:5172
+      - http://localhost:*
+      - http://127.0.0.1:*
+      - http://192.168.*:*
