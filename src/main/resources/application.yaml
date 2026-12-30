@@ -41,6 +41,11 @@ spring:
           time_zone: UTC
     show-sql: ${JPA_SHOW_SQL:true}
 
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 6MB
+
 server:
   port: ${SERVER_PORT:8095}
   servlet:
