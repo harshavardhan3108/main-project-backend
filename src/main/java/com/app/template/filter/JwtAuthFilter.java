@@ -82,6 +82,7 @@ public class JwtAuthFilter extends OncePerRequestFilter {
         String[] publicEndpoints = {
                 "/auth/login",
                 "/auth/signup",
+                "/public/",
                 "/health",
                 "/swagger-ui",
                 "/v3/api-docs",

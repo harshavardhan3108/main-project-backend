@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: scandine-backend
+    runtime: docker
+    plan: free
+    region: singapore
+    branch: feature/qr-ordering
+    healthCheckPath: /api/health
+    envVars:
+      - key: DB_URL
+        sync: false
+      - key: DB_USER
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: SWAGGER_ENABLED
+        value: "false"
+      - key: LOG_LEVEL
+        value: "INFO"
+      - key: JPA_SHOW_SQL
+        value: "false"
+      - key: CORS_ALLOWED_ORIGINS
+        sync: false

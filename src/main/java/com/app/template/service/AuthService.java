@@ -4,6 +4,7 @@ import com.app.template.dto.AuthDtos.AuthResponse;
 import com.app.template.dto.AuthDtos.LoginRequest;
 import com.app.template.dto.AuthDtos.SignupRequest;
 import com.app.template.dto.AuthDtos.UserResponse;
+import com.app.template.entity.Role;
 import com.app.template.entity.UserEntity;
 import com.app.template.exception.AppException;
 import com.app.template.exception.ResourceNotFoundException;
@@ -38,7 +39,7 @@ public class AuthService {
                 .name(request.name().trim())
                 .email(email)
                 .passwordHash(passwordEncoder.encode(request.password()))
-                .role("USER")
+                .role(Role.CUSTOMER.name())
                 .build());
 
         UserDetails userDetails = userDetailsService.loadUserByUsername(saved.getEmail());
